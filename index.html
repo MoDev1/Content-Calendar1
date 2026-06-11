@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Med Clinic Content Calendar | Dental Med Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#05122e;--navy2:#0c1f57;--navy3:#1a3a8a;
+  --gold:#D4A017;--goldb:#F2CC5A;--goldd:#a07810;
+  --sky:#4A7CF7;--teal:#0ea5e9;
+  --ivory:#F0F5FF;--mist:#E8EEFF;--white:#fff;
+  --onyx:#1e293b;--slate:#475569;--silver:#94a3b8;
+  --ba:#D4A017;--sv:#3B82F6;--ed:#10B981;--en:#8B5CF6;--of:#EF4444;--st:#06B6D4;
+}
+body{font-family:'Cairo',sans-serif;background:var(--ivory);color:var(--onyx);direction:rtl;overflow-x:hidden}
+
+/* ======================== HERO ======================== */
+.hero{
+  background:linear-gradient(140deg,#040e26 0%,#0c1f57 40%,#07122e 100%);
+  position:relative;overflow:hidden;min-height:420px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:60px 20px 80px;text-align:center;
+}
+.hero::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 50% 60%, rgba(74,124,247,0.18) 0%, transparent 70%);
+  pointer-events:none;
+}
+#heroParticles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-inner{position:relative;z-index:2;max-width:800px}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);
+  border-radius:40px;padding:6px 20px;font-size:11px;font-weight:700;
+  color:rgba(255,255,255,0.7);letter-spacing:3px;text-transform:uppercase;
+  margin-bottom:28px;backdrop-filter:blur(8px);
+}
+.hero-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.hero-brand{
+  font-family:'Inter',sans-serif;
+  font-size:clamp(13px,3vw,16px);font-weight:800;
+  letter-spacing:6px;text-transform:uppercase;
+  color:var(--goldb);margin-bottom:4px;
+}
+.hero-title{
+  font-size:clamp(42px,8vw,88px);font-weight:900;line-height:1;
+  margin-bottom:14px;
+}
+.hero-title .t1{color:#fff}
+.hero-title .t2{
+  background:linear-gradient(135deg,var(--gold) 0%,var(--goldb) 50%,var(--gold) 100%);
+  background-size:200%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:goldShimmer 3s linear infinite;
+}
+@keyframes goldShimmer{0%{background-position:200%}100%{background-position:-200%}}
+.hero-title-ar{
+  font-size:clamp(15px,2.5vw,19px);font-weight:600;
+  color:rgba(255,255,255,0.6);margin-bottom:8px;letter-spacing:1px;
+}
+.hero-meta{
+  font-size:12px;color:rgba(255,255,255,0.4);
+  margin-bottom:44px;direction:ltr;letter-spacing:0.5px;
+}
+.hero-stats{
+  display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:36px;
+}
+.stat-card{
+  background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.13);
+  backdrop-filter:blur(10px);border-radius:16px;
+  padding:18px 28px;min-width:100px;
+  transition:all 0.3s ease;
+}
+.stat-card:hover{background:rgba(255,255,255,0.12);transform:translateY(-3px)}
+.stat-num{
+  font-family:'Inter',sans-serif;font-size:36px;font-weight:800;
+  color:var(--goldb);line-height:1;margin-bottom:4px;
+}
+.stat-lbl{font-size:11px;color:rgba(255,255,255,0.55);font-weight:600;letter-spacing:1px}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-hero-print{
+  background:var(--gold);color:#000;border:none;
+  padding:12px 28px;border-radius:40px;font-size:13px;font-weight:800;
+  cursor:pointer;font-family:'Cairo',sans-serif;
+  transition:all 0.25s ease;box-shadow:0 4px 20px rgba(212,160,23,0.35);
+}
+.btn-hero-print:hover{background:var(--goldb);transform:translateY(-2px);box-shadow:0 6px 28px rgba(212,160,23,0.5)}
+.btn-hero-outline{
+  background:transparent;color:rgba(255,255,255,0.8);
+  border:1px solid rgba(255,255,255,0.25);
+  padding:12px 24px;border-radius:40px;font-size:13px;font-weight:700;
+  cursor:pointer;font-family:'Cairo',sans-serif;
+  backdrop-filter:blur(6px);transition:all 0.25s ease;
+}
+.btn-hero-outline:hover{background:rgba(255,255,255,0.1);color:#fff}
+.hero-scroll{
+  position:absolute;bottom:22px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  color:rgba(255,255,255,0.3);font-size:11px;animation:scrollBob 2s ease-in-out infinite;
+}
+.hero-scroll-line{width:1px;height:30px;background:linear-gradient(to bottom,rgba(255,255,255,0.3),transparent)}
+@keyframes scrollBob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+/* ======================== CONTROLS ======================== */
+.sticky-controls{
+  position:sticky;top:0;z-index:100;
+  background:rgba(240,245,255,0.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(0,0,0,0.06);
+  padding:10px 20px;display:flex;gap:10px;align-items:center;justify-content:flex-end;
+}
+.ctrl-btn{
+  padding:7px 16px;border-radius:20px;border:none;cursor:pointer;
+  font-family:'Cairo',sans-serif;font-weight:700;font-size:12px;transition:all 0.2s;
+}
+.ctrl-gold{background:var(--gold);color:#000}
+.ctrl-gold:hover{background:var(--goldb)}
+.ctrl-outline{background:transparent;color:var(--navy3);border:1px solid rgba(26,58,138,0.25)}
+.ctrl-outline:hover{background:rgba(26,58,138,0.06)}
+
+/* ======================== MAIN ======================== */
+.main-wrap{max-width:1100px;margin:0 auto;padding:28px 16px 20px}
+
+/* ======================== LEGEND ======================== */
+.legend-bar{
+  display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+  background:var(--white);border:1px solid rgba(0,0,0,0.07);
+  border-radius:14px;padding:14px 20px;margin-bottom:12px;
+  box-shadow:0 2px 12px rgba(0,0,0,0.04);
+}
+.legend-title{font-size:11px;color:var(--silver);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-left:8px}
+.badge{padding:4px 11px;border-radius:20px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.badge-ba     {background:rgba(212,160,23,.12);color:#b8870e;border:1px solid rgba(212,160,23,.3)}
+.badge-service{background:rgba(59,130,246,.1); color:#2563eb;border:1px solid rgba(59,130,246,.25)}
+.badge-edu    {background:rgba(16,185,129,.1); color:#059669;border:1px solid rgba(16,185,129,.25)}
+.badge-engage {background:rgba(139,92,246,.1); color:#7c3aed;border:1px solid rgba(139,92,246,.25)}
+.badge-offer  {background:rgba(239,68,68,.1);  color:#dc2626;border:1px solid rgba(239,68,68,.25)}
+.badge-stats  {background:rgba(6,182,212,.1);  color:#0891b2;border:1px solid rgba(6,182,212,.25)}
+.fmt-img{background:rgba(59,130,246,.1); color:#2563eb;border:1px solid rgba(59,130,246,.25)}
+.fmt-car{background:rgba(139,92,246,.1); color:#7c3aed;border:1px solid rgba(139,92,246,.25)}
+.fmt-ree{background:rgba(239,68,68,.1);  color:#dc2626;border:1px solid rgba(239,68,68,.25)}
+
+/* ======================== TIKTOK NOTE ======================== */
+.tiktok-bar{
+  background:linear-gradient(135deg,#0c1f57,#1a3a8a);
+  border-radius:14px;padding:14px 20px;margin-bottom:22px;
+  display:flex;align-items:flex-start;gap:12px;
+  box-shadow:0 4px 20px rgba(26,58,138,0.2);
+}
+.tiktok-icon{font-size:22px;flex-shrink:0;margin-top:2px}
+.tiktok-text{font-size:12.5px;color:rgba(255,255,255,0.85);line-height:1.8}
+.tiktok-text strong{color:#fff}
+
+/* ======================== MONTH SECTION ======================== */
+.month-section{
+  background:var(--white);border-radius:20px;
+  box-shadow:0 4px 30px rgba(0,0,0,0.07);
+  margin-bottom:24px;overflow:hidden;
+  border:1px solid rgba(0,0,0,0.05);
+  opacity:0;transform:translateY(24px);
+  transition:opacity 0.5s ease,transform 0.5s ease;
+}
+.month-section.visible{opacity:1;transform:translateY(0)}
+.month-header{
+  background:linear-gradient(135deg,#05122e 0%,#0c1f57 60%,#0a1a4a 100%);
+  padding:18px 26px;display:flex;justify-content:space-between;align-items:center;
+}
+.month-title{font-size:18px;font-weight:900;color:var(--goldb)}
+.month-count{
+  font-size:11px;color:rgba(255,255,255,0.5);font-weight:600;
+  background:rgba(255,255,255,0.08);padding:4px 12px;border-radius:20px;letter-spacing:1px;
+}
+.week-div{
+  background:var(--mist);padding:7px 26px;
+  border-right:3px solid var(--gold);
+  font-size:11px;color:var(--silver);font-weight:700;letter-spacing:0.5px;
+}
+
+/* ======================== POST CARD ======================== */
+.post-card{
+  background:var(--white);border-bottom:1px solid rgba(0,0,0,0.04);
+  border-right:4px solid transparent;transition:all 0.25s ease;
+  opacity:0;transform:translateX(10px);
+}
+.post-card.visible{opacity:1;transform:translateX(0)}
+.post-card:hover{background:#FAFCFF;box-shadow:-4px 0 20px rgba(74,124,247,0.07)}
+.post-card.type-ba     {border-right-color:var(--ba)}
+.post-card.type-service{border-right-color:var(--sv)}
+.post-card.type-edu    {border-right-color:var(--ed)}
+.post-card.type-engage {border-right-color:var(--en)}
+.post-card.type-offer  {border-right-color:var(--of)}
+.post-card.type-stats  {border-right-color:var(--st)}
+.post-card:last-child{border-bottom:none}
+.post-row{
+  display:grid;grid-template-columns:38px 110px 175px 1fr 130px 100px;
+  gap:12px;padding:14px 20px;align-items:center;cursor:pointer;
+}
+.post-num{font-size:11px;color:var(--silver);font-weight:700;text-align:center}
+.post-date-main{font-size:13px;font-weight:800;color:var(--onyx)}
+.post-date-sub{font-size:11px;color:var(--silver);margin-top:2px}
+.badges-col{display:flex;flex-direction:column;gap:5px}
+.post-title-txt{font-size:13.5px;font-weight:700;color:var(--slate);line-height:1.5}
+.tmpl-lbl{
+  font-size:10px;color:var(--silver);
+  background:var(--mist);padding:3px 8px;border-radius:6px;
+  margin-bottom:3px;line-height:1.6;
+}
+.time-lbl{font-size:11px;color:var(--gold);font-weight:700}
+.toggle-btn{
+  font-size:11px;color:var(--navy3);
+  background:var(--mist);border:none;
+  padding:6px 13px;border-radius:20px;cursor:pointer;
+  font-family:'Cairo',sans-serif;font-weight:700;
+  transition:all 0.2s;white-space:nowrap;justify-self:center;
+}
+.toggle-btn:hover{background:var(--navy3);color:#fff}
+.post-card.open .toggle-btn{background:var(--navy3);color:#fff}
+
+/* ======================== CAPTION PANEL ======================== */
+.caption-panel{display:none;padding:0 20px 18px}
+.post-card.open .caption-panel{display:block;animation:captionIn 0.3s ease}
+@keyframes captionIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.caption-box{
+  background:var(--ivory);border:1px solid rgba(0,0,0,0.07);
+  border-radius:14px;padding:18px 16px 50px;position:relative;
+}
+.caption-txt{font-size:13px;line-height:2.1;color:var(--slate);white-space:pre-line}
+.copy-btn{
+  position:absolute;bottom:12px;left:12px;
+  background:var(--navy);color:#fff;border:none;
+  padding:6px 16px;border-radius:20px;font-size:11px;
+  cursor:pointer;font-family:'Cairo',sans-serif;font-weight:700;
+  transition:all 0.2s;
+}
+.copy-btn:hover{background:var(--navy3)}
+.copy-btn.copied{background:var(--ed);color:#fff}
+.tiktok-tip{
+  margin-top:10px;padding:11px 14px;
+  background:linear-gradient(135deg,rgba(12,31,87,0.06),rgba(74,124,247,0.06));
+  border-radius:10px;border-right:3px solid var(--sky);
+  font-size:12px;color:var(--slate);line-height:1.8;
+}
+.tiktok-tip strong{color:var(--navy)}
+
+/* ======================== HASHTAGS ======================== */
+.hashtags-section{
+  background:var(--white);border-radius:20px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.06);
+  padding:28px;margin-bottom:0;border:1px solid rgba(0,0,0,0.05);
+}
+.hashtags-title{font-size:16px;font-weight:800;color:var(--onyx);margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.hg{margin-bottom:18px}
+.hg-lbl{font-size:11px;color:var(--silver);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{
+  background:var(--mist);border:1px solid rgba(26,58,138,0.1);
+  padding:5px 14px;border-radius:20px;font-size:12px;
+  color:var(--navy3);direction:ltr;cursor:pointer;
+  transition:all 0.2s;font-weight:600;
+}
+.tag:hover{background:var(--navy3);color:#fff;border-color:var(--navy3);transform:translateY(-1px)}
+.times-note{
+  margin-top:18px;padding:14px 18px;
+  background:var(--ivory);border-radius:10px;
+  font-size:12px;color:var(--slate);line-height:2.1;
+  border-right:3px solid var(--gold);
+}
+
+/* ======================== STRATEGY SECTION ======================== */
+.sg-wrap{
+  background:linear-gradient(160deg,#040e26 0%,#0c1f57 50%,#040e26 100%);
+  padding:60px 16px 80px;margin-top:40px;position:relative;overflow:hidden;
+}
+.sg-wrap::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 50% 40% at 50% 50%,rgba(74,124,247,0.15),transparent 70%);
+  pointer-events:none;
+}
+.sg-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+.sg{} /* container */
+.sg-title{text-align:center;margin-bottom:40px}
+.sg-title h2{font-size:28px;font-weight:900;color:#fff;margin-bottom:8px}
+.sg-title p{font-size:13px;color:rgba(255,255,255,0.5)}
+.sg-divider{width:50px;height:3px;background:var(--gold);margin:14px auto 0;border-radius:2px}
+
+/* MISSING ALERT */
+.missing-alert{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(212,160,23,0.3);
+  border-radius:18px;padding:24px 26px;margin-bottom:32px;
+  backdrop-filter:blur(10px);
+}
+.missing-alert-header{display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.missing-alert-icon{font-size:26px}
+.missing-alert h3{color:var(--goldb);font-size:16px;font-weight:800;margin:0}
+.missing-alert-sub{font-size:12px;color:rgba(255,255,255,0.45);margin-top:3px}
+.missing-item{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-bottom:1px solid rgba(255,255,255,0.05)}
+.missing-item:last-child{border-bottom:none;padding-bottom:0}
+.missing-icon{font-size:20px;flex-shrink:0;margin-top:3px}
+.missing-info strong{font-size:13px;color:#fff;display:block;margin-bottom:5px}
+.missing-info span{font-size:12px;color:rgba(255,255,255,0.55);line-height:1.9}
+.missing-badge{font-size:10px;padding:2px 9px;border-radius:10px;font-weight:700;margin-left:8px}
+.mb-urgent{background:rgba(212,160,23,0.15);color:var(--goldb);border:1px solid rgba(212,160,23,0.3)}
+.mb-add   {background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3)}
+
+/* STRATEGY GRID */
+.sg-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.sc-wide{grid-column:1/-1}
+@media(max-width:700px){.sg-grid{grid-template-columns:1fr}}
+
+/* STRATEGY CARD */
+.sc{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:16px;overflow:hidden;backdrop-filter:blur(10px);
+  transition:all 0.25s ease;
+}
+.sc:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.18)}
+.sc-head{
+  padding:16px 20px;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:background 0.2s;
+}
+.sc-head:hover{background:rgba(255,255,255,0.04)}
+.sc-head-left{display:flex;align-items:center;gap:12px}
+.sc-emoji{font-size:22px}
+.sc-label{font-size:14px;font-weight:800;color:#fff}
+.sc-sublabel{font-size:11px;color:rgba(255,255,255,0.45);margin-top:2px}
+.sc-arrow{font-size:12px;color:var(--gold);transition:transform 0.25s}
+.sc.open .sc-arrow{transform:rotate(180deg)}
+.sc-body{display:none;padding:18px 20px;border-top:1px solid rgba(255,255,255,0.08)}
+.sc.open .sc-body{display:block;animation:captionIn 0.3s ease}
+
+/* STRATEGY CONTENT */
+.tip{padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;gap:10px}
+.tip:last-child{border-bottom:none}
+.tip-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:7px}
+.tip-text{font-size:12.5px;color:rgba(255,255,255,0.65);line-height:1.9}
+.tip-text strong{color:#fff;display:block;margin-bottom:2px}
+.tip-highlight{
+  background:rgba(212,160,23,0.1);border-right:3px solid var(--gold);
+  padding:11px 14px;border-radius:0 8px 8px 0;
+  font-size:12px;color:rgba(255,255,255,0.75);margin:12px 0;line-height:1.9;
+}
+.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.tool-item{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:12px}
+.tool-name{font-size:12px;font-weight:800;color:var(--goldb);margin-bottom:5px}
+.tool-desc{font-size:11px;color:rgba(255,255,255,0.55);line-height:1.7}
+.tool-free{font-size:10px;color:#34d399;font-weight:700;margin-right:6px}
+.tool-paid{font-size:10px;color:#fbbf24;font-weight:700;margin-right:6px}
+.funnel{display:flex;flex-direction:column;margin:12px 0}
+.funnel-step{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);padding:10px 14px;font-size:12px;color:rgba(255,255,255,0.7)}
+.funnel-step:first-child{border-radius:10px 10px 0 0}
+.funnel-step:last-child{border-radius:0 0 10px 10px}
+.funnel-step strong{color:var(--goldb)}
+.funnel-arrow{text-align:center;color:var(--gold);font-size:18px;line-height:1.3}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.metric{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px;text-align:center}
+.metric-name{font-size:10px;color:rgba(255,255,255,0.45);margin-bottom:5px}
+.metric-target{font-size:14px;font-weight:900;color:var(--goldb)}
+.story-day{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05)}
+.story-day:last-child{border-bottom:none}
+.story-day-lbl{font-size:12px;font-weight:700;color:var(--goldb);white-space:nowrap;min-width:75px}
+.story-day-content{font-size:12px;color:rgba(255,255,255,0.6);line-height:1.8}
+.formula-step{background:rgba(255,255,255,0.05);border-radius:10px;padding:13px 15px;margin-bottom:8px;border-right:3px solid}
+.formula-step.hook{border-color:#EF4444}
+.formula-step.body{border-color:var(--sky)}
+.formula-step.cta {border-color:#10B981}
+.formula-step-num{font-size:10px;font-weight:700;color:rgba(255,255,255,0.4);margin-bottom:4px;text-transform:uppercase;letter-spacing:1px}
+.formula-step-title{font-size:13px;font-weight:800;margin-bottom:5px}
+.formula-step.hook .formula-step-title{color:#fc8181}
+.formula-step.body .formula-step-title{color:#90cdf4}
+.formula-step.cta  .formula-step-title{color:#68d391}
+.formula-step-text{font-size:12px;color:rgba(255,255,255,0.55);line-height:1.9}
+.formula-example{font-size:11px;color:var(--goldb);margin-top:7px;line-height:1.8}
+
+/* ======================== FOOTER ======================== */
+.consent-alert{
+  background:rgba(255,193,7,0.1);border:1px solid rgba(255,193,7,0.3);
+  border-radius:8px;padding:10px 14px;margin-bottom:10px;
+  font-size:12px;color:#92600a;line-height:1.7;
+}
+.consent-alert strong{color:#7a4f08}
+.badge-engage[data-holiday]{background:rgba(0,100,0,0.1);color:#006400;border-color:#006400}
+.footer{
+  background:var(--navy);text-align:center;padding:30px 20px;
+  color:rgba(255,255,255,0.35);font-size:12px;line-height:2;
+}
+.footer strong{color:var(--goldb)}
+
+/* ======================== ANIMATIONS ======================== */
+@keyframes particleFloat{
+  0%,100%{transform:translateY(0) scale(1);opacity:0.15}
+  50%{transform:translateY(-35px) scale(1.1);opacity:0.4}
+}
+
+/* ======================== PRINT ======================== */
+@media print{
+  .hero,.sticky-controls,.hero-ctas,.tiktok-bar,.sg-wrap,.footer{display:none!important}
+  .caption-panel{display:block!important}
+  .post-card{opacity:1!important;transform:none!important;break-inside:avoid}
+  body,main{background:#fff!important}
+  .month-header{background:#1a1a2e!important;color:#fff!important}
+}
+
+/* ======================== RESPONSIVE ======================== */
+@media(max-width:700px){
+  .post-row{grid-template-columns:auto 1fr auto;gap:8px}
+  .post-num,.tmpl-lbl,.time-lbl{display:none}
+  .hero-stats{gap:10px}
+  .stat-card{padding:14px 18px;min-width:80px}
+  .stat-num{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<!-- ======================== HERO ======================== -->
+<div class="hero">
+  <div id="heroParticles"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-dot"></span>
+      DENTAL MED CLINIC &nbsp;·&nbsp; مدينة نصر &nbsp;·&nbsp; القاهرة
+      <span class="hero-eyebrow-dot"></span>
+    </div>
+    <div class="hero-brand">Social Media</div>
+    <div class="hero-title">
+      <span class="t1">Content </span><span class="t2">Calendar</span>
+    </div>
+    <div class="hero-title-ar">خطة المحتوى الاحترافية</div>
+    <div class="hero-meta">12 June 2026 — 31 July 2026 &nbsp;·&nbsp; Instagram &nbsp;·&nbsp; Facebook &nbsp;·&nbsp; TikTok</div>
+    <div class="hero-stats">
+      <div class="stat-card"><div class="stat-num" data-target="28">0</div><div class="stat-lbl">POSTS</div></div>
+      <div class="stat-card"><div class="stat-num" data-target="7">0</div><div class="stat-lbl">REELS</div></div>
+      <div class="stat-card"><div class="stat-num" data-target="5">0</div><div class="stat-lbl">CAROUSELS</div></div>
+      <div class="stat-card"><div class="stat-num" data-target="7">0</div><div class="stat-lbl">WEEKS</div></div>
+    </div>
+    <div class="hero-ctas">
+      <button class="btn-hero-outline" onclick="expandAll()">عرض كل الكابشنات</button>
+      <button class="btn-hero-outline" onclick="collapseAll()">إخفاء الكل</button>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="hero-scroll-line"></div>Scroll</div>
+</div>
+
+<!-- ======================== STICKY CONTROLS ======================== -->
+<div class="sticky-controls">
+  <span style="font-size:12px;color:#94a3b8;font-weight:600;margin-left:auto">Dental Med Clinic Content Calendar 2026</span>
+  <button class="ctrl-btn ctrl-gold" onclick="window.print()">🖨️ طباعة</button>
+  <button class="ctrl-btn ctrl-outline" onclick="expandAll()">عرض الكل</button>
+  <button class="ctrl-btn ctrl-outline" onclick="collapseAll()">إخفاء الكل</button>
+</div>
+
+<!-- ======================== MAIN CONTAINER ======================== -->
+<div class="main-wrap">
+
+  <!-- LEGEND -->
+  <div class="legend-bar">
+    <span class="legend-title">نوع المحتوى</span>
+    <span class="badge badge-ba">📸 قبل وبعد</span>
+    <span class="badge badge-service">💎 خدمة</span>
+    <span class="badge badge-edu">💡 تثقيف</span>
+    <span class="badge badge-engage">💬 تفاعل</span>
+    <span class="badge badge-offer">🔥 عروض</span>
+    <span class="badge badge-stats">🏆 إنجازات</span>
+    <span style="margin-right:12px;margin-left:4px;font-size:11px;color:#94a3b8;font-weight:700">الفورمات</span>
+    <span class="badge fmt-img">📸 صورة</span>
+    <span class="badge fmt-car">🎠 كاروسيل</span>
+    <span class="badge fmt-ree">🎬 ريلز</span>
+  </div>
+
+  <!-- TIKTOK BAR -->
+  <div class="tiktok-bar">
+    <span class="tiktok-icon">📱</span>
+    <div class="tiktok-text">
+      <strong>ملاحظة TikTok:</strong>
+      صورة = Reel 7-10 ث مع موسيقى ترند &nbsp;|&nbsp;
+      كاروسيل = فيديو شرائح 15-20 ث &nbsp;|&nbsp;
+      ريلز = ارفعه مباشرة بدون تعديل
+    </div>
+  </div>
+
+  <!-- CALENDAR -->
+  <div id="calendar"></div>
+
+  <!-- HASHTAGS -->
+  <div class="hashtags-section">
+    <div class="hashtags-title">🔖 الهاشتاجات الموصى بيها</div>
+    <div class="hg">
+      <div class="hg-lbl">دايماً (كل منشور)</div>
+      <div class="tags">
+        <span class="tag">#أسنان</span><span class="tag">#طب_أسنان</span><span class="tag">#ابتسامة</span>
+        <span class="tag">#عيادة_أسنان</span><span class="tag">#القاهرة</span><span class="tag">#مدينة_نصر</span>
+        <span class="tag">#dental</span><span class="tag">#dentist</span><span class="tag">#smile</span><span class="tag">#cairo</span>
+      </div>
+    </div>
+    <div class="hg">
+      <div class="hg-lbl">حسب الخدمة</div>
+      <div class="tags">
+        <span class="tag">#تبييض_الأسنان</span><span class="tag">#تقويم_الأسنان</span><span class="tag">#زراعة_الأسنان</span>
+        <span class="tag">#بورسلين_فينير</span><span class="tag">#تيجان_الأسنان</span><span class="tag">#تنظيف_الأسنان</span>
+        <span class="tag">#whitening</span><span class="tag">#veneers</span><span class="tag">#implants</span><span class="tag">#braces</span>
+      </div>
+    </div>
+    <div class="hg">
+      <div class="hg-lbl">للقبل وبعد</div>
+      <div class="tags">
+        <span class="tag">#قبل_وبعد</span><span class="tag">#تحول</span><span class="tag">#نتيجة_حقيقية</span>
+        <span class="tag">#before_after</span><span class="tag">#transformation</span><span class="tag">#smilemakeover</span>
+      </div>
+    </div>
+    <div class="times-note">
+      <strong>⏰ أفضل أوقات النشر:</strong> السبت 7م &nbsp;|&nbsp; الاثنين 7م &nbsp;|&nbsp; الأربعاء 7م &nbsp;|&nbsp; الجمعة 5م<br>
+      <strong>📌 Facebook:</strong> ارفع الصورة بدون رابط خارجي علشان الـ reach يبقى أعلى.<br>
+      <strong>📌 Instagram:</strong> حط الهاشتاجات في أول كومنت مش في الكابشن.
+    </div>
+  </div>
+</div>
+
+<!-- ======================== STRATEGY SECTION ======================== -->
+<div class="sg-wrap">
+<div class="sg-inner">
+<div class="sg">
+  <div class="sg-title">
+    <h2>📚 دليل الاستراتيجية الكاملة</h2>
+    <p>كل اللي محتاجه تعرفه لتشغيل العيادة على السوشيال ميديا كالمحترفين</p>
+    <div class="sg-divider"></div>
+  </div>
+
+  <div class="missing-alert">
+    <div class="missing-alert-header">
+      <span class="missing-alert-icon">💡</span>
+      <div>
+        <h3>توصيات لتقوية الخطة أكتر</h3>
+        <div class="missing-alert-sub">عناصر إضافية موصى بيها لأقصى نتيجة</div>
+      </div>
+    </div>
+    <div class="missing-item">
+      <div class="missing-icon">🎬</div>
+      <div class="missing-info">
+        <strong><span class="missing-badge mb-urgent">عاجل</span> يوم في العيادة (Behind the Scenes)</strong>
+        <span>فيديو من جوه العيادة بيري الناس الجو، الفريق، التعقيم، وغرفة الكشف. ده من أكتر المحتوى اللي بيبني ثقة ويخلي الناس مش خايفة من الدكتور. الاقتراح: استبدل منشور خدمة في الأسبوع الثاني بفيديو behind the scenes مدته 30-45 ثانية.</span>
+      </div>
+    </div>
+    <div class="missing-item">
+      <div class="missing-icon">⭐</div>
+      <div class="missing-info">
+        <strong><span class="missing-badge mb-urgent">عاجل</span> منشور طلب تقييم جوجل</strong>
+        <span>بعد كل نتيجة ناجحة، اعمل ستوري أو منشور بسيط بيطلب من المرضى يسيبوا تقييم على جوجل. ده بيأثر على ترتيب العيادة في البحث المحلي بشكل ضخم.</span>
+      </div>
+    </div>
+    <div class="missing-item">
+      <div class="missing-icon">🏆</div>
+      <div class="missing-info">
+        <strong><span class="missing-badge mb-add">إضافة</span> مسابقة ابتسامة الشهر (Smile of the Month)</strong>
+        <span>في نهاية كل شهر، اطلب من المرضى يبعتوا صورة ابتسامتهم بعد العلاج. الفايز بيحصل على جلسة تنظيف مجانية أو خصم. بتجيب UGC وbuzz كتير. الاقتراح: ابدأ أول مسابقة في 1 أغسطس.</span>
+      </div>
+    </div>
+    <div class="missing-item">
+      <div class="missing-icon">📲</div>
+      <div class="missing-info">
+        <strong><span class="missing-badge mb-add">إضافة</span> استراتيجية الستوري (Stories)</strong>
+        <span>الخطة الحالية بتتكلم عن feed posts فقط. لازم تنشر 2-3 Stories يومياً على Instagram و Facebook بشكل منفصل. الستوري بتجيب reach أحسن من المنشورات وبتخلي الجمهور يتفاعل بشكل يومي.</span>
+      </div>
+    </div>
+    <div class="missing-item">
+      <div class="missing-icon">💬</div>
+      <div class="missing-info">
+        <strong><span class="missing-badge mb-urgent">عاجل</span> استراتيجية واتساب بيزنس</strong>
+        <span>في مصر، الناس بتفضل تتواصل عبر واتساب مش تليفون. الرقم في البيو لازم يروح على واتساب بيزنس مباشرة مش رقم عادي.</span>
+      </div>
+    </div>
+    <div class="missing-item">
+      <div class="missing-icon">🗺️</div>
+      <div class="missing-info">
+        <strong><span class="missing-badge mb-urgent">عاجل</span> Google Business Profile</strong>
+        <span>البروفايل لازم يبقى مكتمل 100% مع صور، أوقات العمل، والرد على التقييمات. ده بيخلي العيادة تظهر في نتايج البحث لما حد يدور على "دكتور أسنان مدينة نصر".</span>
+      </div>
+    </div>
+    <div class="missing-item">
+      <div class="missing-icon">🎁</div>
+      <div class="missing-info">
+        <strong><span class="missing-badge mb-add">إضافة</span> برنامج الإحالة (Referral Program)</strong>
+        <span>مريض سعيد = أفضل إعلان. اعمل نظام بسيط: "جيب صاحبك، هو يعمل تنظيف بنص السعر وإنت بتاخد خصم على زيارتك الجاية." ده بيقلل تكلفة اكتساب مريض جديد بنسبة 40-60%.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sg-grid">
+    <div class="sc">
+      <div class="sc-head" onclick="toggleSC(this)">
+        <div class="sc-head-left"><span class="sc-emoji">📱</span><div><div class="sc-label">استراتيجية الستوري اليومية</div><div class="sc-sublabel">2-3 ستوريات يومياً - منفصلة عن الفيد</div></div></div>
+        <span class="sc-arrow">▼</span>
+      </div>
+      <div class="sc-body">
+        <div class="tip-highlight">الستوري بتبقى 24 ساعة وبتوصل لأكتر ناس. الخوارزمية بتكافئ الحسابات اللي بتنشر ستوريات يومياً.</div>
+        <div class="story-day"><div class="story-day-lbl">السبت</div><div class="story-day-content">استطلاع رأي: "إيه أكتر خدمة بتدور عليها؟" (Poll Sticker)</div></div>
+        <div class="story-day"><div class="story-day-lbl">الأحد</div><div class="story-day-content">behind the scenes: لقطة سريعة من جوه العيادة أو تحضير المريض</div></div>
+        <div class="story-day"><div class="story-day-lbl">الاثنين</div><div class="story-day-content">إعادة نشر منشور اليوم + Add Yours sticker "ابتسامتك"</div></div>
+        <div class="story-day"><div class="story-day-lbl">الثلاثاء</div><div class="story-day-content">سؤال سريع "هل تعلمت إن..." - نصيحة سنانية في 10 ثواني</div></div>
+        <div class="story-day"><div class="story-day-lbl">الأربعاء</div><div class="story-day-content">إعادة نشر منشور اليوم + "حجز موعد؟" زر واتساب</div></div>
+        <div class="story-day"><div class="story-day-lbl">الخميس</div><div class="story-day-content">Countdown sticker لعرض نهاية الأسبوع</div></div>
+        <div class="story-day"><div class="story-day-lbl">الجمعة</div><div class="story-day-content">إعادة نشر منشور القبل وبعد + Link sticker للواتساب</div></div>
+        <div class="tip-highlight">💡 استخدم Highlights لتجميع: "خدماتنا" - "قبل وبعد" - "تواصل معانا" - "نصايح"</div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head" onclick="toggleSC(this)">
+        <div class="sc-head-left"><span class="sc-emoji">💬</span><div><div class="sc-label">واتساب بيزنس</div><div class="sc-sublabel">أهم قناة تواصل في مصر</div></div></div>
+        <span class="sc-arrow">▼</span>
+      </div>
+      <div class="sc-body">
+        <div class="funnel">
+          <div class="funnel-step"><strong>Instagram / Facebook / TikTok</strong> المريض بيشوف المحتوى</div>
+          <div class="funnel-arrow">↓</div>
+          <div class="funnel-step"><strong>البيو</strong> رابط واتساب مباشر</div>
+          <div class="funnel-arrow">↓</div>
+          <div class="funnel-step"><strong>واتساب بيزنس</strong> رد تلقائي + استقبال الحجوزات</div>
+          <div class="funnel-arrow">↓</div>
+          <div class="funnel-step"><strong>موعد</strong> تأكيد الحجز ورسالة تذكير</div>
+          <div class="funnel-arrow">↓</div>
+          <div class="funnel-step"><strong>ما بعد الزيارة</strong> متابعة + طلب تقييم جوجل</div>
+        </div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>رابط البيو:</strong> استخدم wa.me/201559551700 عشان يفتح واتساب مباشرة</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>رد تلقائي:</strong> "أهلاً، هنرد عليك في أقرب وقت. ابعتلنا اسمك ورقمك"</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>تذكير المواعيد:</strong> ابعت رسالة قبل 24 ساعة - بتقلل الغياب 40%</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>بعد الزيارة:</strong> بعد 2-3 أيام ابعت "إزيك؟ عامل إيه بعد الجلسة؟"</div></div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head" onclick="toggleSC(this)">
+        <div class="sc-head-left"><span class="sc-emoji">✍️</span><div><div class="sc-label">معادلة الكابشن الناجح</div><div class="sc-sublabel">3 خطوات لكل منشور</div></div></div>
+        <span class="sc-arrow">▼</span>
+      </div>
+      <div class="sc-body">
+        <div class="formula-step hook"><div class="formula-step-num">الخطوة 1</div><div class="formula-step-title">الهوك</div><div class="formula-step-text">الجملة الأولى لازم توقف التمرير. سؤال، رقم مفاجئ، أو جملة غريبة.</div><div class="formula-example">✦ "90% من الناس بيفرشوا أسنانهم غلط..."<br>✦ "في 48 ساعة بس، ابتسامتك ممكن تتغير"</div></div>
+        <div class="formula-step body"><div class="formula-step-num">الخطوة 2</div><div class="formula-step-title">الجسم</div><div class="formula-step-text">اديه معلومة، نتيجة، أو قصة مريض. مش أكتر من 4-5 أسطر. نقاط مع إيموجي أحسن من فقرات.</div></div>
+        <div class="formula-step cta"><div class="formula-step-num">الخطوة 3</div><div class="formula-step-title">الـ CTA</div><div class="formula-step-text">كل منشور يطلب حاجة واحدة بس. سؤال للكومنت، أو رقم للتواصل، أو "احفظ".</div><div class="formula-example">✦ "قولنا في الكومنت..." &nbsp;·&nbsp; ✦ "احفظ المنشور" &nbsp;·&nbsp; ✦ "كلمنا: 01559551700"</div></div>
+        <div class="tip-highlight">💡 الهاشتاجات: حطهم في أول كومنت على Instagram. على Facebook في آخر الكابشن.</div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head" onclick="toggleSC(this)">
+        <div class="sc-head-left"><span class="sc-emoji">📸</span><div><div class="sc-label">نصائح التصوير والفيديو</div><div class="sc-sublabel">جودة عالية من موبايلك</div></div></div>
+        <span class="sc-arrow">▼</span>
+      </div>
+      <div class="sc-body">
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>Ring Light:</strong> أهم معدة تشتريها (150-300 جنيه). بتخلي الأسنان تلمع وتبان أبيض</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>زاوية ثابتة:</strong> صور القبل والبعد من نفس الزاوية بالظبط. اعمل علامة على الأرض</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>خلفية سادة:</strong> أبيض أو أسود فقط. مش تظهر معدات في الخلفية</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>للفيديو:</strong> Tripod أو حامل موبايل. الفيديو المرعوش بيخلي الناس تعدي</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>إعدادات:</strong> Portrait mode للصور، 4K للفيديو، Grid شغالة دايماً</div></div>
+        <div class="tip-highlight">📱 أدوات: CapCut للريلز (مجاني) &nbsp;|&nbsp; InShot للمبتدئين &nbsp;|&nbsp; Canva للبوستات</div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head" onclick="toggleSC(this)">
+        <div class="sc-head-left"><span class="sc-emoji">💰</span><div><div class="sc-label">الإعلانات المدفوعة</div><div class="sc-sublabel">متى وإزاي تبوست</div></div></div>
+        <span class="sc-arrow">▼</span>
+      </div>
+      <div class="sc-body">
+        <div class="tip-highlight">🎯 مش كل المنشورات محتاجة تتبوست. المحتوى المجاني لازم يبقى قوي الأول.</div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>ابدأ بالبوست بيه:</strong> القبل وبعد + العروض. دول بيجيبوا أعلى عائد</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>Target:</strong> القاهرة، مدينة نصر وحواليها، سن 22-55، اهتمامات Dental + Health</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>ميزانية:</strong> ابدأ بـ 50-100 جنيه يومياً. شوف النتيجة 3 أيام ثم قرر</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>نوع الإعلان:</strong> "Messages" مش "Traffic". بيخلي الناس يكلموك على واتساب مباشرة</div></div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head" onclick="toggleSC(this)">
+        <div class="sc-head-left"><span class="sc-emoji">💬</span><div><div class="sc-label">إدارة الكومنتات والـ DMs</div><div class="sc-sublabel">الرد يضاعف الـ reach</div></div></div>
+        <span class="sc-arrow">▼</span>
+      </div>
+      <div class="sc-body">
+        <div class="tip-highlight">الخوارزمية بتلاحظ إذا بترد. الرد في أول ساعتين بيزود ظهور المنشور.</div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>أول ساعتين:</strong> رد على كل كومنت حتى لو بـ "شكراً 😊"</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>سؤال السعر:</strong> "تواصل معانا على واتساب وهنعملك عرض مخصص 😊"</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>كومنت سلبي:</strong> رد بهدوء: "نأسف، ابعتلنا رسالة خاصة ونحل الموضوع"</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>الـ DMs:</strong> رد في أقل من ساعة. مريض مش رد عليه = مريض راح لعيادة تانية</div></div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head" onclick="toggleSC(this)">
+        <div class="sc-head-left"><span class="sc-emoji">🗺️</span><div><div class="sc-label">Google Business Profile</div><div class="sc-sublabel">ظهر لما الناس تدور على أسنان</div></div></div>
+        <span class="sc-arrow">▼</span>
+      </div>
+      <div class="sc-body">
+        <div class="tip-highlight">لما حد يكتب "دكتور أسنان مدينة نصر" في جوجل، العيادة المكتملة هي اللي بتظهر أول.</div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>أكمّل 100%:</strong> صور من داخل وبرا، أوقات العمل، الخدمات، رقم واتساب</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>اطلب تقييمات:</strong> بعد كل حالة ناجحة ابعت للمريض لينك التقييم على واتساب</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>رد على كل تقييم:</strong> سواء إيجابي أو سلبي. الرد بيظهر لكل الناس</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>ارفع 20+ صورة:</strong> عيادات عندها صور كتير بتجيب كليكات أكتر بـ 35%</div></div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head" onclick="toggleSC(this)">
+        <div class="sc-head-left"><span class="sc-emoji">📊</span><div><div class="sc-label">التحليلات الشهرية</div><div class="sc-sublabel">إيه اللي تقيسه وإزاي</div></div></div>
+        <span class="sc-arrow">▼</span>
+      </div>
+      <div class="sc-body">
+        <div class="metrics">
+          <div class="metric"><div class="metric-name">Reach شهري</div><div class="metric-target">5K+</div></div>
+          <div class="metric"><div class="metric-name">Engagement Rate</div><div class="metric-target">3%+</div></div>
+          <div class="metric"><div class="metric-name">رسايل واتساب</div><div class="metric-target">20+</div></div>
+          <div class="metric"><div class="metric-name">تقييمات جوجل</div><div class="metric-target">4 جديدة</div></div>
+          <div class="metric"><div class="metric-name">Saves على Reels</div><div class="metric-target">50+</div></div>
+          <div class="metric"><div class="metric-name">Followers نمو</div><div class="metric-target">+10%</div></div>
+        </div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>كل أسبوع:</strong> شوف أكتر منشور حصل على saves وshares. ده المحتوى اللي الناس بتحبه، عمله أكتر</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>Saves أهم من Likes:</strong> Save = الشخص محتاج المعلومة. كلما زادت زاد الـ reach مجاناً</div></div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head" onclick="toggleSC(this)">
+        <div class="sc-head-left"><span class="sc-emoji">🎁</span><div><div class="sc-label">برنامج الإحالة</div><div class="sc-sublabel">حوّل مريضك لمسوّق مجاني</div></div></div>
+        <span class="sc-arrow">▼</span>
+      </div>
+      <div class="sc-body">
+        <div class="tip-highlight">المريض اللي جه عن طريق صاحبه أكتر ثقة وأسهل في الإقناع من المريض اللي شاف إعلان.</div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>النظام البسيط:</strong> "جيب صاحبك، هو بياخد خصم على أول زيارة، وإنت بتاخد خصم على زيارتك الجاية"</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>امتى تطلبه:</strong> بعد ما المريض يشوف النتيجة وهو سعيد. دي أنسب لحظة</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>Smile of the Month:</strong> كل شهر، انشر صورة مريض سعيد (بإذنه) واديه جلسة تنظيف مجانية</div></div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head" onclick="toggleSC(this)">
+        <div class="sc-head-left"><span class="sc-emoji">🔗</span><div><div class="sc-label">تحسين البيو على كل منصة</div><div class="sc-sublabel">أول ما الزائر بيشوف</div></div></div>
+        <span class="sc-arrow">▼</span>
+      </div>
+      <div class="sc-body">
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>Instagram Bio:</strong> 🦷 عيادة ميد كلينك | مدينة نصر &nbsp;·&nbsp; ✨ تبييض | زراعة | فينير | تقويم &nbsp;·&nbsp; 📞 احجز موعدك 👇</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>رابط البيو:</strong> wa.me/201559551700 مش رقم عادي. أو Linktree يجمع الواتساب + الموقع + جوجل ماب</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>TikTok Bio:</strong> "عيادة ميد كلينك مدينة نصر 🦷 تحويل الابتسامات ✨" + رابط واتساب</div></div>
+      </div>
+    </div>
+
+    <div class="sc sc-wide">
+      <div class="sc-head" onclick="toggleSC(this)">
+        <div class="sc-head-left"><span class="sc-emoji">🛠️</span><div><div class="sc-label">الأدوات الموصى بيها</div><div class="sc-sublabel">كل اللي محتاجه لتشغيل المحتوى</div></div></div>
+        <span class="sc-arrow">▼</span>
+      </div>
+      <div class="sc-body">
+        <div class="tools-grid">
+          <div class="tool-item"><div class="tool-name">CapCut <span class="tool-free">مجاني</span></div><div class="tool-desc">مونتاج الريلز والفيديوهات. فيه templates جاهزة للـ before/after.</div></div>
+          <div class="tool-item"><div class="tool-name">Nano Banana <span class="tool-free">مجاني/مدفوع</span></div><div class="tool-desc">إنشاء قوالب البوستات بالـ AI. الخطة دي بنيت عليه كله.</div></div>
+          <div class="tool-item"><div class="tool-name">Meta Business Suite <span class="tool-free">مجاني</span></div><div class="tool-desc">جدولة المنشورات على Instagram و Facebook في وقت واحد.</div></div>
+          <div class="tool-item"><div class="tool-name">Canva <span class="tool-free">مجاني/مدفوع</span></div><div class="tool-desc">للكاروسيل والبوستات السريعة. فيه templates طب أسنان جاهزة.</div></div>
+          <div class="tool-item"><div class="tool-name">WhatsApp Business <span class="tool-free">مجاني</span></div><div class="tool-desc">رسائل ترحيب تلقائية + Broadcast Lists + كاتالوج الخدمات.</div></div>
+          <div class="tool-item"><div class="tool-name">Google Business <span class="tool-free">مجاني</span></div><div class="tool-desc">ظهور في خرائط جوجل وبحث "دكتور أسنان مدينة نصر".</div></div>
+          <div class="tool-item"><div class="tool-name">InShot <span class="tool-free">مجاني</span></div><div class="tool-desc">بديل CapCut. سهل جداً للمبتدئين. ممتاز لقص الفيديو وإضافة موسيقى.</div></div>
+          <div class="tool-item"><div class="tool-name">Ring Light <span class="tool-paid">150-300 جنيه</span></div><div class="tool-desc">أهم استثمار. بتخلي كل صور الأسنان تبان أوضح وأبيض.</div></div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="sc">
+      <div class="sc-head" onclick="toggleSC(this)">
+        <div class="sc-head-left"><span class="sc-emoji">📅</span><div><div class="sc-label">جدول إنشاء المحتوى الأسبوعي</div><div class="sc-sublabel">امتى تصور وتصمم وتنشر</div></div></div>
+        <span class="sc-arrow">▼</span>
+      </div>
+      <div class="sc-body">
+        <div class="tip-highlight">المحتوى مش بيتعمل في نفس يوم النشر. محتاج تفصل بين يوم الإنشاء ويوم النشر.</div>
+        <div class="story-day"><div class="story-day-lbl">الأحد</div><div class="story-day-content">تصوير كل محتوى الأسبوع: الريلز + صور القبل وبعد + أي فيديو محتاجه</div></div>
+        <div class="story-day"><div class="story-day-lbl">الاثنين</div><div class="story-day-content">مونتاج الفيديوهات على CapCut أو InShot + مراجعة الصور وتعديل الإضاءة</div></div>
+        <div class="story-day"><div class="story-day-lbl">الثلاثاء</div><div class="story-day-content">تصميم البوستات والكاروسيل على Canva أو Nano Banana + كتابة الكابشنات</div></div>
+        <div class="story-day"><div class="story-day-lbl">الأربعاء</div><div class="story-day-content">مراجعة كل المحتوى + جدولة الأسبوع كله على Meta Business Suite</div></div>
+        <div class="story-day"><div class="story-day-lbl">الخميس</div><div class="story-day-content">جهز ستوريات الأسبوع الجاي + تحضير أي عروض أو محتوى خاص</div></div>
+        <div class="story-day"><div class="story-day-lbl">يومياً</div><div class="story-day-content">رد على الكومنتات والرسايل في أول ساعتين من كل منشور - ده الأهم</div></div>
+        <div class="tip-highlight">📌 Checklist شهري: راجع الـ Analytics + حدث الـ Bio لو في خدمة جديدة + انشر على Google Business + قيّم الهاشتاجات</div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head" onclick="toggleSC(this)">
+        <div class="sc-head-left"><span class="sc-emoji">🎬</span><div><div class="sc-label">سكريبتات الريلز للدكتور</div><div class="sc-sublabel">كلام الدكتور على الكاميرا في 3 ريلز</div></div></div>
+        <span class="sc-arrow">▼</span>
+      </div>
+      <div class="sc-body">
+        <div class="tip-highlight">الريلز اللي فيها الدكتور بيتكلم بصدق وبعفوية بتجيب نتيجة أحسن بكتير من الريلز المنتجة بشكل زيادة.</div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>منشور 1 - ريل الترحيب (السبت 13 يونيو):</strong><br>
+"أهلاً وسهلاً، أنا دكتور [اسمك]. ده أول فيديو لعيادتنا ميد كلينك في مدينة نصر! إحنا هنا علشان نديكوا أجمل ابتسامة بأحسن جودة وأأمن طرق. خدماتنا شاملة من تبييض وزراعة وتقويم وبورسلين فينير. مش هتلاقوا سعر أو حاجة في البيو - كلمونا مباشرة على واتساب وهنعملكم عرض يناسبكم. يسعدنا نشوفكم عندنا!"<br><em>المدة: 25-30 ثانية - قبالك رنج لايت - خلفية العيادة النظيفة</em></div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>منشور 21 - ريل الحجز (السبت 18 يوليو):</strong><br>
+"مساء الخير، أنا دكتور [اسمك]. عارف إن كتير منكم بيأجل دكتور الأسنان من غير سبب حقيقي. بس خليني أقولك حاجة: كل يوم بيعدي من غير علاج، المشكلة بتكبر والتكلفة بتزيد. عيادتنا مفتوحة يومياً من 10 الصبح لـ 10 بالليل في مدينة نصر. كلمنا دلوقتي على واتساب، وهنحجزلك في أقرب موعد."<br><em>المدة: 25-30 ثانية - نبرة هادية وودية مش ضاغطة</em></div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>منشور 17 - ريل تيموني المريض (السبت 11 يوليو):</strong><br>
+اسأل المريض يقول: (1) إيه المشكلة اللي كانت عندك؟ (2) ليه اخترت عيادة ميد كلينك؟ (3) إزاي كانت تجربتك؟ (4) إيه النتيجة؟<br><em>خليه يتكلم بشكل عفوي بالعامية. متطلبش منه يحفظ كلام. التسجيل بالموبايل كافي.</em><br><strong>مهم:</strong> احصل على موافقة خطية قبل النشر.</div></div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head" onclick="toggleSC(this)">
+        <div class="sc-head-left"><span class="sc-emoji">⚠️</span><div><div class="sc-label">موافقة المريض قبل النشر</div><div class="sc-sublabel">ضرورة قانونية وأخلاقية لكل محتوى</div></div></div>
+        <span class="sc-arrow">▼</span>
+      </div>
+      <div class="sc-body">
+        <div class="tip-highlight">الموافقة على العلاج مش موافقة على النشر. ده حقوق مختلفة تماماً. لازم تاخد إذن خطي منفصل لكل صورة أو فيديو.</div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>امتى تطلب الموافقة:</strong> بعد ما المريض يشوف النتيجة ويكون سعيد. دي أفضل لحظة. مش قبل العلاج.</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>الموافقة الخطية لازم تشمل:</strong> إن صورته هتتنشر على Instagram و Facebook و TikTok وإنها هتفضل منشورة. خليه يوقع ورقة بسيطة أو يبعت رسالة على واتساب "أنا [الاسم] موافق على نشر صورتي في عيادة ميد كلينك".</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>لو رفض أو تردد:</strong> مش تنشر خالص. مش يستاهل أي نزاع. فيه مرضى تانيين هيوافقوا.</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>الوجه في الصور:</strong> لو الصورة بتبين وجه المريض، الموافقة أهم. لو بس الأسنان من جوا الفم بدون وجه، أسهل وأأمن.</div></div>
+        <div class="tip-highlight">نموذج الموافقة البسيط: "أنا الموقع أدناه أوافق على استخدام صوري ومعلوماتي الطبية المتعلقة بالعلاج الذي تلقيته في عيادة ميد كلينك لأغراض التسويق على وسائل التواصل الاجتماعي." + الاسم والتاريخ والتوقيع.</div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-head" onclick="toggleSC(this)">
+        <div class="sc-head-left"><span class="sc-emoji">🎯</span><div><div class="sc-label">YouTube Shorts + المنشورات المثبتة</div><div class="sc-sublabel">reach إضافي مجاني</div></div></div>
+        <span class="sc-arrow">▼</span>
+      </div>
+      <div class="sc-body">
+        <div class="tip-highlight">YouTube Shorts بيوصل لجمهور مختلف تماماً عن Instagram و TikTok. وكل Reel عندك ممكن يتنشر عليه بدون أي تعديل.</div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>YouTube Shorts:</strong> افتح قناة يوتيوب باسم "عيادة ميد كلينك" وارفع كل ريلز على Shorts. المحتوى الدنتال بيشتغل ممتاز على يوتيوب خصوصاً للناس اللي بتدور على معلومات.</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>اسم الحسابات:</strong> خلي اسم الحساب متطابق على كل المنصات: "DentalMedClinic" أو "عيادة.ميد.كلينك". ده بيسهل البحث والتمييز.</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>أول 3 منشورات مثبتة على Instagram:</strong> الزوار الجدد أول ما يدخلوا البروفايل بيشوفوا أول 3 منشورات. اثبت: (1) أحسن حالة قبل وبعد (2) ريل ترحيب الدكتور (3) منشور الخدمات الشامل.</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>تحديث المنشورات المثبتة:</strong> غيّرهم كل شهرين أو لما يكون عندك حالة أجمل. المنشور المثبت لازم يكون دايماً أفضل محتوى عندك.</div></div>
+      </div>
+    </div>
+
+    <div class="sc sc-wide">
+      <div class="sc-head" onclick="toggleSC(this)">
+        <div class="sc-head-left"><span class="sc-emoji">🇪🇬</span><div><div class="sc-label">الأعياد الوطنية المصرية في الخطة</div><div class="sc-sublabel">فرص engagement ذهبية لا تتفوتش</div></div></div>
+        <span class="sc-arrow">▼</span>
+      </div>
+      <div class="sc-body">
+        <div class="tip-highlight">الأعياد الوطنية المصرية بتجيب engagement طبيعي ضخم. المنشورات الوطنية بتتشارك أكتر بكتير من المنشورات العادية.</div>
+        <div class="metrics">
+          <div class="metric"><div class="metric-name">30 يونيو</div><div class="metric-target">ثورة 30/6</div></div>
+          <div class="metric"><div class="metric-name">23 يوليو</div><div class="metric-target">العيد الوطني</div></div>
+          <div class="metric"><div class="metric-name">26 أغسطس</div><div class="metric-target">المولد النبوي</div></div>
+          <div class="metric"><div class="metric-name">6 أكتوبر</div><div class="metric-target">انتصار أكتوبر</div></div>
+          <div class="metric"><div class="metric-name">4 نوفمبر</div><div class="metric-target">عيد الأضحى</div></div>
+          <div class="metric"><div class="metric-name">رمضان 2027</div><div class="metric-target">خطط مبكر</div></div>
+        </div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>ثورة 30 يونيو:</strong> اتضاف في الخطة كـ Post 11 (أربعاء 1 يوليو) - يُنشر الصبح الساعة 10</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>ثورة 23 يوليو:</strong> اتضاف في الخطة كـ Post 23 (أربعاء 22 يوليو) - يُنشر الصبح الساعة 10 شاملة ليوم النهارده 23</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>المولد النبوي (26 أغسطس):</strong> لو هتكمل التخطيط لأغسطس، خلي عندك منشور تهنئة جاهز ليه</div></div>
+        <div class="tip"><div class="tip-dot"></div><div class="tip-text"><strong>نصيحة الوقت:</strong> انشر المنشور الوطني الساعة 10 الصبح مش 7 بالليل. الناس بتشوف التهاني من أول الصبح في الأعياد</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <strong>Dental Med Clinic</strong> &nbsp;·&nbsp; عيادة ميد كلينك<br>
+  ١٠٨ ش مكرم عبيد - مدينة نصر - أمام سيتي سنتر &nbsp;·&nbsp; 01559551700<br>
+  <span style="font-size:10px;opacity:0.5">Content Calendar 2026 &nbsp;·&nbsp; Instagram &nbsp;·&nbsp; Facebook &nbsp;·&nbsp; TikTok</span>
+</div>
+
+<script>
+const posts = [
+  // ======== JUNE ========
+  {n:1,date:"السبت",day:"13 يونيو",month:"يونيو 2026",week:"الأسبوع الأول: 13 - 19 يونيو",
+   type:"engage",badge:"💬 تفاعل",fmt:"ree",fmtLabel:"🎬 ريلز",fmtNote:"30 ثانية - الدكتور يتكلم على الكاميرا ويرحب بالمرضى ويعرّف بالعيادة",
+   title:"منشور الترحيب بالعيادة",template:"Template F",time:"7:00 م",
+   tiktok:"ارفع نفس الفيديو على TikTok مباشرة - فيديو ترحيب بيشتغل ممتاز",
+   caption:`أهلاً وسهلاً بيكم في عيادة ميد كلينك 👋
+إحنا هنا علشان نديكوا أجمل ابتسامة في القاهرة 😁
+
+خدماتنا شاملة كل احتياجاتك:
+🦷 تبييض وتنظيف
+🦷 زراعة وتقويم
+🦷 بورسلين فينير وتيجان وحشوات
+
+📍 ١٠٨ ش مكرم عبيد - مدينة نصر
+📞 01559551700
+
+احجز موعدك دلوقتي وخلينا نغير ابتسامتك ✨`},
+
+  {n:2,date:"الاثنين",day:"15 يونيو",month:"يونيو 2026",week:"الأسبوع الأول: 13 - 19 يونيو",
+   type:"service",badge:"💎 خدمة",fmt:"img",fmtLabel:"📸 صورة",fmtNote:"صورة ثابتة - قالب خدمة التبييض",
+   title:"تبييض الأسنان",template:"Template H",time:"7:00 م",
+   tiktok:"حوّل الصورة لـ Reel (7-10 ث) مع موسيقى ترند وأضف نص 'تبييض في جلسة وحدة'",
+   caption:`ابتسامة أبيض في جلسة وحدة ✨
+
+تبييض الأسنان في عيادة ميد كلينك بأحدث التقنيات
+
+✅ آمن 100%
+✅ بدون ألم
+✅ نتيجة فورية
+
+مش لازم تستنى... التغيير ممكن دلوقتي 🦷
+📞 01559551700
+📍 مدينة نصر`},
+
+  {n:3,date:"الأربعاء",day:"17 يونيو",month:"يونيو 2026",week:"الأسبوع الأول: 13 - 19 يونيو",
+   type:"edu",badge:"💡 تثقيف",fmt:"car",fmtLabel:"🎠 كاروسيل",fmtNote:"4 شرائح: (1) السؤال (2) حركات دائرية (3) مدة التفريش (4) وقت تغيير الفرشاة",
+   title:"نصيحة: طريقة التفريش الصحيحة",template:"Template B",time:"7:00 م",
+   tiktok:"اعمل فيديو بالشرائح الأربعة تتحرك (15 ث) مع موسيقى ناعمة",
+   caption:`هل بتفرش أسنانك صح؟ 🤔
+
+كتير مننا بيفرش بطريقة غلط من سنين من غير ما يعرف!
+
+💡 الطريقة الصح:
+- حركات دائرية مش جنب لجنب
+- دقيقتين على الأقل
+- فرشاة ناعمة
+- غير فرشتك كل 3 شهور
+
+📌 احفظ المنشور وشاركه مع أصحابك!`},
+
+  {n:4,date:"الجمعة",day:"19 يونيو",month:"يونيو 2026",week:"الأسبوع الأول: 13 - 19 يونيو",
+   type:"ba",badge:"📸 قبل وبعد",fmt:"img",fmtLabel:"📸 صورة",fmtNote:"صورة القبل وبعد مع قالب Luxury Dark Gold",
+   title:"نتيجة حالة تبييض",template:"Prompt 1 - Luxury Dark Gold",time:"5:00 م",
+   tiktok:"حوّل الصورة لـ Reel (10 ث) - الصورة تظهر من قبل لبعد مع صوت 'wow' ترند",
+   caption:`الفرق واضح والكلام بقى مش محتاج ✨
+
+النتيجة دي من جلسة تبييض واحدة عندنا 🦷
+
+إيه اللي بيمنعك من ابتسامة زي دي؟
+
+📞 01559551700
+📍 مدينة نصر - أمام سيتي سنتر`},
+
+  // Week 2
+  {n:5,date:"السبت",day:"20 يونيو",month:"يونيو 2026",week:"الأسبوع الثاني: 20 - 26 يونيو",
+   type:"engage",badge:"💬 تفاعل",fmt:"img",fmtLabel:"📸 صورة",fmtNote:"صورة بتصميم بسيط - أربع خيارات مرقمة على خلفية داكنة",
+   title:"سؤال تفاعلي عن الأسنان",template:"Template Simple",time:"7:00 م",
+   tiktok:"حوّل لـ Reel بصوتك بتسأل السؤال على الكاميرا (15 ث) - بيجيب engagement عالي",
+   caption:`سؤال بسيط 👇
+
+إيه أكتر حاجة مش عاجباك في أسنانك؟
+
+1️⃣ اللون
+2️⃣ الشكل
+3️⃣ عندي وجع
+4️⃣ مش مرتاح بابتسامتي
+
+كتب في الكومنت وهنرد عليك بأحسن حل 💬`},
+
+  {n:6,date:"الاثنين",day:"22 يونيو",month:"يونيو 2026",week:"الأسبوع الثاني: 20 - 26 يونيو",
+   type:"service",badge:"💎 خدمة",fmt:"img",fmtLabel:"📸 صورة",fmtNote:"صورة ثابتة - قالب خدمة الزراعة",
+   title:"زراعة الأسنان",template:"Template A - Implants",time:"7:00 م",
+   tiktok:"حوّل لـ Reel قصير (10 ث) مع أنيميشن بسيط وكتابة نصية على الصورة",
+   caption:`سن ضاع أو مكسور؟ الزراعة هي الحل الأمثل 🦷
+
+زراعة الأسنان في عيادة ميد كلينك:
+
+✅ طبيعية في الشكل والإحساس
+✅ تدوم مدى الحياة
+✅ بدون تأثير على الأسنان التانية
+
+📞 احجز استشارتك: 01559551700`},
+
+  {n:7,date:"الأربعاء",day:"24 يونيو",month:"يونيو 2026",week:"الأسبوع الثاني: 20 - 26 يونيو",
+   type:"edu",badge:"💡 تثقيف",fmt:"img",fmtLabel:"📸 صورة",fmtNote:"صورة مقسومة نصين - Template G (خرافة حمراء / حقيقة خضراء)",
+   title:"خرافة vs حقيقة - الزراعة",template:"Template G",time:"7:00 م",
+   tiktok:"اعمل Reel (15 ث) بالخرافة والحقيقة تظهر واحدة بعد التانية مع صوت 'wrong buzzer / ding'",
+   caption:`خرافة شايعة عن الزراعة لازم تعرفها 🤔
+
+❌ خرافة: الزراعة مؤلمة جداً
+✅ الحقيقة: العملية تحت تخدير كامل ومش بتحس بأي حاجة
+والتعافي سهل وبسيط 😊
+
+أي سؤال؟ كتبه في الكومنت 👇`},
+
+  {n:8,date:"الجمعة",day:"26 يونيو",month:"يونيو 2026",week:"الأسبوع الثاني: 20 - 26 يونيو",
+   type:"ba",badge:"📸 قبل وبعد",fmt:"ree",fmtLabel:"🎬 ريلز",fmtNote:"20-30 ث - فيديو يبدأ بصورة قبل الزراعة وتنتهي بصورة بعدها مع reveal effect ودراماتيك موزيك - إضاءة كويسة على الأسنان ضرورية",
+   title:"حالة زراعة ناجحة",template:"Prompt 4 - Marble Luxury",time:"5:00 م",
+   tiktok:"ارفع نفس الفيديو مباشرة - Implant transformation من أكتر الـ content اللي بيحصد views على TikTok دنتال",
+   caption:`من سن ضاع... لابتسامة كاملة 💫
+
+النتيجة دي من زراعة أسنان عندنا 🦷
+الزراعة بتخليك تاكل وتتكلم وتبتسم بثقة 💪
+
+📞 01559551700
+📍 مدينة نصر`},
+
+  // Week 3 partial June
+  {n:9,date:"السبت",day:"27 يونيو",month:"يونيو 2026",week:"الأسبوع الثالث (جزئي): 27 - 30 يونيو",
+   type:"stats",badge:"🏆 إنجازات",fmt:"img",fmtLabel:"📸 صورة",fmtNote:"صورة الأرقام والإنجازات - Template I",
+   title:"أرقامنا بتتكلم عننا",template:"Template I",time:"7:00 م",
+   tiktok:"حوّل لـ Reel (10 ث) مع الأرقام تظهر واحدة واحدة مع صوت count-up",
+   caption:`أرقامنا بتتكلم عننا 🏆
+
+✨ أكتر من 500 مريض سعيد
+⭐ 10+ سنين خبرة
+💯 98% نسبة رضا المرضى
+
+الثقة مش كلام... الثقة نتايج حقيقية 😊
+
+انضم لعيلة عيادة ميد كلينك 👇
+📞 01559551700`},
+
+  {n:10,date:"الاثنين",day:"29 يونيو",month:"يونيو 2026",week:"الأسبوع الثالث (جزئي): 27 - 30 يونيو",
+   type:"service",badge:"💎 خدمة",fmt:"car",fmtLabel:"🎠 كاروسيل",fmtNote:"3 شرائح: (1) إيه هو البورسلين فينير (2) فوايد 3 نقاط (3) CTA للحجز",
+   title:"بورسلين فينير",template:"Template A - Veneers",time:"7:00 م",
+   tiktok:"اعمل فيديو الشرائح الثلاث (20 ث) مع موسيقى هادية - خدمة البورسلين فينير بتجيب views",
+   caption:`الابتسامة اللي حلمت بيها ممكنة دلوقتي ✨
+
+بورسلين فينير في عيادة ميد كلينك:
+
+🎯 بيغير شكل ولون ومقاس أسنانك في جلستين بس
+🎯 طبيعي 100% في المنظر
+🎯 يدوم لسنين طويلة
+
+📞 احجز استشارتك: 01559551700`},
+
+  // ======== JULY ========
+  {n:11,date:"الأربعاء",day:"1 يوليو",month:"يوليو 2026",week:"تكملة الأسبوع الثالث: 1 - 3 يوليو",
+   type:"engage",badge:"🇪🇬 احتفال",fmt:"img",fmtLabel:"📸 صورة",fmtNote:"صورة احتفالية بألوان العلم المصري - استخدم Template J (Holiday Greeting) بألوان ثورة 30 يونيو. انشره الساعة 10 الصبح مش بالليل",
+   title:"تهنئة ثورة 30 يونيو المجيدة",template:"Template J - National Day",time:"10:00 ص",
+   tiktok:"ارفع على TikTok مع أغنية وطنية مصرية كموسيقى خلفية - منشورات الأعياد الوطنية بتجيب shares كتيرة جداً",
+   caption:`عيد ثورة 30 يونيو المجيدة 🇪🇬✨
+
+كل عام وكل المصريين بخير ❤️
+
+في هذا اليوم العظيم، بنتذكر روح التضحية والإرادة اللي بنيت مصر الحديثة 💚🖤❤️
+
+من عيلة عيادة ميد كلينك في مدينة نصر، بنبعت أحر التهاني لكل المصريين في كل مكان 🦷✨
+
+📍 مدينة نصر - القاهرة
+📞 01559551700`},
+
+  {n:12,date:"الجمعة",day:"3 يوليو",month:"يوليو 2026",week:"تكملة الأسبوع الثالث: 1 - 3 يوليو",
+   type:"ba",badge:"📸 قبل وبعد",fmt:"ree",fmtLabel:"🎬 ريلز",fmtNote:"20-30 ث - reveal video من قبل البورسلين فينير لبعده مع موسيقى تحفيزية - ركز على اللمعة والبياض في نهاية الفيديو",
+   title:"تحول حقيقي ببورسلين فينير",template:"Prompt 2 - Electric Neon",time:"5:00 م",
+   tiktok:"ارفع نفس الفيديو مباشرة - Veneer transformation بيحصدله ملايين المشاهدات على TikTok",
+   caption:`من أسنان مش بتبتسم بيها... لأجمل ابتسامة ✨
+
+البورسلين فينير غير حياة مريضنا دي في جلستين 🦷
+
+إيه اللي بيمنعك من نفس التغيير؟
+
+📞 01559551700
+📍 مدينة نصر - أمام سيتي سنتر`},
+
+  // Week 4
+  {n:13,date:"السبت",day:"4 يوليو",month:"يوليو 2026",week:"الأسبوع الرابع: 4 - 10 يوليو",
+   type:"offer",badge:"🔥 عروض",fmt:"img",fmtLabel:"📸 صورة",fmtNote:"صورة العرض - Template C (خلفية داكنة وكلام ذهبي bold)",
+   title:"عرض خاص يوليو",template:"Template C",time:"7:00 م",
+   tiktok:"حوّل لـ Reel عاجل (7 ث) مع موسيقى ترند وكلمة 'عرض' تومض على الشاشة",
+   caption:`🔥 عرض يوليو الخاص!
+
+تبييض + تنظيف الأسنان بسعر مميز جداً
+
+العرض محدود للأول فالأول ⚡
+
+اتصل بينا دلوقتي قبل ما يخلص:
+📞 01559551700
+📍 ١٠٨ ش مكرم عبيد - مدينة نصر`},
+
+  {n:14,date:"الاثنين",day:"6 يوليو",month:"يوليو 2026",week:"الأسبوع الرابع: 4 - 10 يوليو",
+   type:"service",badge:"💎 خدمة",fmt:"car",fmtLabel:"🎠 كاروسيل",fmtNote:"3 شرائح: (1) إيه هو التقويم (2) أنواعه ثابت وشفاف (3) CTA",
+   title:"تقويم الأسنان",template:"Template A - Braces",time:"7:00 م",
+   tiktok:"اعمل فيديو الشرائح (20 ث) - التقويم موضوع بيجيب engagement من أصحاب التقويم",
+   caption:`أسنانك متقدمة أو معوجة؟ التقويم هو الحل 😁
+
+تقويم الأسنان في عيادة ميد كلينك:
+
+🦷 تقويم ثابت وشفاف حسب حالتك
+🦷 متابعة دورية مع طبيب متخصص
+🦷 نتيجة تدوم مدى الحياة
+
+📞 01559551700`},
+
+  {n:15,date:"الأربعاء",day:"8 يوليو",month:"يوليو 2026",week:"الأسبوع الرابع: 4 - 10 يوليو",
+   type:"edu",badge:"💡 تثقيف",fmt:"img",fmtLabel:"📸 صورة",fmtNote:"صورة مقسومة - خرافة vs حقيقة عن التقويم (Template G)",
+   title:"خرافة vs حقيقة - التقويم",template:"Template G",time:"7:00 م",
+   tiktok:"Reel (15 ث) بالخرافة والحقيقة تظهر واحدة بعد التانية - موضوع التقويم يجيب shares",
+   caption:`حاجات غلط بتتقال عن التقويم 🤔
+
+❌ خرافة: التقويم بس للأطفال والمراهقين
+✅ الحقيقة: التقويم ينجح في أي عمر!
+
+عندنا مرضى من 20 لـ 60 سنة بنتايج رائعة 💪
+سنك مش عيب ومش مانع!
+
+أي سؤال؟ كتبه 👇`},
+
+  {n:16,date:"الجمعة",day:"10 يوليو",month:"يوليو 2026",week:"الأسبوع الرابع: 4 - 10 يوليو",
+   type:"ba",badge:"📸 قبل وبعد",fmt:"ree",fmtLabel:"🎬 ريلز",fmtNote:"فيديو 20-30 ث - عرض صور المريض قبل التقويم وبعده في slideshow مع موسيقى تحفيزية",
+   title:"18 شهر وأجمل ابتسامة",template:"Prompt 5 - Gradient Glow",time:"5:00 م",
+   tiktok:"ارفع نفس الفيديو مباشرة - Transformation videos بتحصد ملايين المشاهدات على TikTok",
+   caption:`18 شهر وتغيير حياة كاملة 😁✨
+
+مريضنا ده خد قراره وعمل التقويم عندنا
+والنتيجة كانت تغيير في حياته كلها مش بس في أسنانه 💪
+
+إيه اللي بتستنى؟
+📞 01559551700`},
+
+  // Week 5
+  {n:17,date:"السبت",day:"11 يوليو",month:"يوليو 2026",week:"الأسبوع الخامس: 11 - 17 يوليو",
+   type:"engage",badge:"💬 تفاعل",fmt:"ree",fmtLabel:"🎬 ريلز",fmtNote:"30 ث - المريض بنفسه بيحكي تجربته على الكاميرا (أقوى content ممكن) أو الدكتور بيقرأ التقييم بنبرة متحمسة",
+   title:"تجربة مريض حقيقية",template:"Template D",time:"7:00 م",
+   tiktok:"⚠️ استبدل الكابشن ده بكلام مريض حقيقي بإذنه. ارفع الفيديو على TikTok مباشرة - Patient testimonials authentic content بيبني ثقة وبيحصد saves",
+   caption:`كلام مرضانا أحسن إعلان لينا 💬❤️
+
+'[✏️ استبدل الكلام ده بكلام مريض حقيقي بالنص الحرفي وبإذنه الخطي - مثال: كنت خايف جداً قبل ما اجي، لكن الدكتور طمنني والنتيجة عدت توقعاتي!]'
+
+إنت كمان مستاهل نفس التجربة 😊
+📞 01559551700`},
+
+  {n:18,date:"الاثنين",day:"13 يوليو",month:"يوليو 2026",week:"الأسبوع الخامس: 11 - 17 يوليو",
+   type:"service",badge:"💎 خدمة",fmt:"img",fmtLabel:"📸 صورة",fmtNote:"صورة ثابتة - قالب خدمة التيجان والتركيبات",
+   title:"التركيبات والتيجان",template:"Template A - Crowns",time:"7:00 م",
+   tiktok:"حوّل لـ Reel (10 ث) - أضف animation بسيط على النقاط الثلاثة",
+   caption:`سن مكسور أو محتاج تغطية؟ التيجان هي الحل 👑
+
+تركيبات وتيجان الأسنان في عيادة ميد كلينك:
+
+✅ بورسلان عالي الجودة
+✅ شكل طبيعي 100%
+✅ بيحمي السن الأصلي
+
+📞 01559551700`},
+
+  {n:19,date:"الأربعاء",day:"15 يوليو",month:"يوليو 2026",week:"الأسبوع الخامس: 11 - 17 يوليو",
+   type:"edu",badge:"💡 تثقيف",fmt:"car",fmtLabel:"🎠 كاروسيل",fmtNote:"4 شرائح: (1) التأثير (2) ما تاكله (3) ما تقللش منه (4) نصيحة السر",
+   title:"نصيحة: التغذية وصحة الأسنان",template:"Template B",time:"7:00 م",
+   tiktok:"اعمل فيديو الشرائح (20 ث) مع صور الأكل - Food content بيشتغل ممتاز على TikTok",
+   caption:`أكلك بيأثر على أسنانك أكتر مما بتتخيل 🍎🦷
+
+✅ كتر من: الجبنة والخضروات والمياه
+❌ قلل من: العصائر المحلاة والحلويات والمشروبات الغازية
+
+💡 السر: اشطف بيه فمك بالميه بعد أي وجبة
+
+📌 شارك المنشور مع أهلك!`},
+
+  {n:20,date:"الجمعة",day:"17 يوليو",month:"يوليو 2026",week:"الأسبوع الخامس: 11 - 17 يوليو",
+   type:"ba",badge:"📸 قبل وبعد",fmt:"img",fmtLabel:"📸 صورة",fmtNote:"صورة القبل وبعد مع قالب Cinematic",
+   title:"سن مرمم تحول لتحفة",template:"Prompt 3 - Cinematic",time:"5:00 م",
+   tiktok:"حوّل لـ Reel (10 ث) مع reveal transition وموسيقى dramatic",
+   caption:`سن محتاج ترميم... اتحول لتحفة طبيعية 👑✨
+
+التيجان البورسلان اللي اتعملت لمريضنا دي محدش هيفرق فيها!
+
+نفس التغيير ممكن معاك 💪
+📞 01559551700
+📍 مدينة نصر`},
+
+  // Week 6
+  {n:21,date:"السبت",day:"18 يوليو",month:"يوليو 2026",week:"الأسبوع السادس: 18 - 24 يوليو",
+   type:"engage",badge:"💬 تفاعل",fmt:"ree",fmtLabel:"🎬 ريلز",fmtNote:"30 ث - الدكتور يتكلم على الكاميرا بشكل ودي ويطلب من المريض يحجز موعده ويشرح إزاي",
+   title:"احجز موعدك دلوقتي",template:"Template E",time:"7:00 م",
+   tiktok:"ارفع نفس الفيديو مباشرة - CTA videos بتشتغل وبتجيب calls مباشرة",
+   caption:`الخطوة الأولى لابتسامة أحلى... موعد واحد بس 📅
+
+كتير مننا بيأجل الدكتور من غير سبب حقيقي
+لكن كل يوم بيعدي بيحاجة مش متعالجة 🦷
+
+احجز موعدك دلوقتي:
+📞 01559551700
+⏰ يومياً من 10 ص حتى 10 م
+📍 ١٠٨ ش مكرم عبيد - مدينة نصر`},
+
+  {n:22,date:"الاثنين",day:"20 يوليو",month:"يوليو 2026",week:"الأسبوع السادس: 18 - 24 يوليو",
+   type:"service",badge:"💎 خدمة",fmt:"img",fmtLabel:"📸 صورة",fmtNote:"صورة ثابتة - قالب خدمة الحشوات وعلاج الأعصاب",
+   title:"حشوات وعلاج الأعصاب",template:"Template A - Root Canal",time:"7:00 م",
+   tiktok:"حوّل لـ Reel (10 ث) - أضف نص 'مش بيوجع زي ما بتفكر'",
+   caption:`وجع السن مش هيستنى 😟
+
+حشوات وعلاج الأعصاب في عيادة ميد كلينك:
+
+💊 بنج مناسب ومش هتحس بأي ألم
+⚡ راحة فورية من الوجع
+🦷 الحفاظ على السن الأصلي
+
+لو عندك وجع دلوقتي اتصل بينا فوراً:
+📞 01559551700`},
+
+  {n:23,date:"الأربعاء",day:"22 يوليو",month:"يوليو 2026",week:"الأسبوع السادس: 18 - 24 يوليو",
+   type:"engage",badge:"🇪🇬 احتفال",fmt:"img",fmtLabel:"📸 صورة",fmtNote:"صورة احتفالية وطنية - Template J (Holiday Greeting) بألوان العلم المصري. انشره الساعة 10 الصبح يوم 22 عشان يتكلم عن عيد النهارده اللي هو 23 يوليو",
+   title:"تهنئة ثورة 23 يوليو - العيد الوطني",template:"Template J - National Day",time:"10:00 ص",
+   tiktok:"ارفع على TikTok مع أغنية وطنية - 23 يوليو العيد الوطني الأكبر في مصر وبيجيب engagement ضخم جداً",
+   caption:`عيد ثورة 23 يوليو المجيدة 🇪🇬🌟
+
+تحية لكل المصريين في عيدهم الوطني الأعظم ❤️
+
+74 سنة من الفخر والانتماء لأعظم بلد في الأرض
+
+من عيادة ميد كلينك، بنهنئ كل المصريين بهذه المناسبة العظيمة
+وهدفنا دايماً إننا نوفرلكوا ابتسامة تليق بعظمة مصر 🦷✨
+
+كل عام وأنتم بخير 💚🖤❤️
+
+📍 مدينة نصر - القاهرة
+📞 01559551700`},
+
+  {n:24,date:"الجمعة",day:"24 يوليو",month:"يوليو 2026",week:"الأسبوع السادس: 18 - 24 يوليو",
+   type:"ba",badge:"📸 قبل وبعد",fmt:"img",fmtLabel:"📸 صورة",fmtNote:"صورة القبل وبعد مع قالب Minimal Clinical",
+   title:"من وجع لراحة تامة",template:"Prompt 6 - Minimal Clinical",time:"5:00 م",
+   tiktok:"حوّل لـ Reel (10 ث) مع نص 'من وجع لراحة في جلسة وحدة' يظهر على الشاشة",
+   caption:`من وجع مش قادر ينام... لراحة تامة في جلسة واحدة ✨
+
+علاج العصب عندنا مش مخيف زي ما الناس بتقول 😊
+مريضنا ده كان خايف وبعدين شكرنا!
+
+إيه خوفك من الدكتور؟ قولنا في الكومنت 👇`},
+
+  // Week 7
+  {n:25,date:"السبت",day:"25 يوليو",month:"يوليو 2026",week:"الأسبوع السابع: 25 - 31 يوليو",
+   type:"engage",badge:"💬 تفاعل",fmt:"img",fmtLabel:"📸 صورة",fmtNote:"صورة بتصميم poll - 4 خيارات مرقمة على خلفية داكنة",
+   title:"امتى آخر كشف أسنان؟",template:"Template Simple",time:"7:00 م",
+   tiktok:"حوّل لـ Reel بصوتك بتسأل (15 ث) - سؤال 'امتى آخر مرة' بيجيب comments كتير",
+   caption:`سؤال مهم 👇
+
+امتى آخر مرة رحت للدكتور وعملت كشف أسنان دوري؟
+
+1️⃣ أقل من 6 شهور ✅
+2️⃣ من سنة
+3️⃣ من أكتر من سنتين
+4️⃣ مش فاكر!
+
+💡 الكشف الدوري بيوفر عليك فلوس ووجع كتير!
+📞 احجز كشفك: 01559551700`},
+
+  {n:26,date:"الاثنين",day:"27 يوليو",month:"يوليو 2026",week:"الأسبوع السابع: 25 - 31 يوليو",
+   type:"service",badge:"💎 خدمة",fmt:"img",fmtLabel:"📸 صورة",fmtNote:"صورة ثابتة - قالب خدمة تنظيف الأسنان",
+   title:"تنظيف الأسنان",template:"Template A - Cleaning",time:"7:00 م",
+   tiktok:"حوّل لـ Reel (10 ث) - أضف نص 'اعمله كل 6 شهور'",
+   caption:`آخر مرة نظفت أسنانك عند الدكتور امتى؟ 🦷
+
+تنظيف الأسنان المهني في عيادة ميد كلينك بيشيل:
+
+✅ الجير المتراكم
+✅ البقع العميقة
+✅ البكتيريا الضارة
+
+مش بس للجمال... ده ضروري لصحتك كمان!
+📞 01559551700
+اعمله كل 6 شهور`},
+
+  {n:27,date:"الأربعاء",day:"29 يوليو",month:"يوليو 2026",week:"الأسبوع السابع: 25 - 31 يوليو",
+   type:"edu",badge:"💡 تثقيف",fmt:"car",fmtLabel:"🎠 كاروسيل",fmtNote:"4 شرائح: (1) المشكلة (ليه الفرشاة مش كفاية) (2) إزاي تستخدم الخيط (3) وقته (4) النتيجة",
+   title:"نصيحة: خيط الأسنان",template:"Template B",time:"7:00 م",
+   tiktok:"اعمل فيديو الشرائح (20 ث) - How-to content عن dental floss بيحصد saves كتير جداً",
+   caption:`الحاجة دي بيتجاهلها 90% من الناس 🦷
+
+الـ Dental Floss ضروري زي الفرشاة بالظبط
+ليه؟ لأن الفرشاة مش بتوصل بين الأسنان!
+
+💡 دقيقة وحدة بالليل بس بتحمي أسنانك من التسوس والتهاب اللثة
+
+📌 احفظ المنشور وابدأ النهارده!`},
+
+  {n:28,date:"الجمعة",day:"31 يوليو",month:"يوليو 2026",week:"الأسبوع السابع: 25 - 31 يوليو",
+   type:"ba",badge:"📸 قبل وبعد",fmt:"ree",fmtLabel:"🎬 ريلز",fmtNote:"30-45 ث - compilation لأفضل حالات يوليو في فيديو واحد مع موسيقى تحفيزية ونص 'شهر التحولات'",
+   title:"نهاية يوليو وأجمل الابتسامات",template:"Prompt 7 - Bold Split Drama",time:"5:00 م",
+   tiktok:"ارفع نفس الفيديو مباشرة - Monthly recap بيحصد engagement عالي من المتابعين",
+   caption:`يوليو كان شهر التحولات ✨
+
+شفنا فيه أجمل الابتسامات وهي بتتغير 🦷
+
+لو لسه مش اتخدتش خطوتك...
+أغسطس هيبقى شهرك 💪
+
+📞 01559551700
+📍 ١٠٨ ش مكرم عبيد - مدينة نصر`}
+];
+
+function escH(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function renderCalendar(){
+  const cal=document.getElementById('calendar');
+  let curMonth='',curWeek='',html='';
+  posts.forEach(p=>{
+    if(p.month!==curMonth){
+      if(curMonth!=='') html+='</div>';
+      curMonth=p.month; curWeek='';
+      const cnt=posts.filter(x=>x.month===p.month).length;
+      html+=`<div class="month-section"><div class="month-header"><span class="month-title">📅 ${p.month}</span><span class="month-count">${cnt} منشور</span></div>`;
+    }
+    if(p.week!==curWeek){ curWeek=p.week; html+=`<div class="week-div">${p.week}</div>`; }
+    const id='p'+p.n;
+    html+=`
+    <div class="post-card type-${p.type}" id="${id}">
+      <div class="post-row" onclick="toggle('${id}')">
+        <div class="post-num">#${p.n}</div>
+        <div><div class="post-date-main">${p.date}</div><div class="post-date-sub">${p.day}</div></div>
+        <div class="badges-col">
+          <span class="badge badge-${p.type}">${p.badge}</span>
+          <span class="badge fmt-${p.fmt}">${p.fmtLabel}</span>
+        </div>
+        <div class="post-title-txt">${escH(p.title)}</div>
+        <div><div class="tmpl-lbl">${escH(p.template)}</div><div class="time-lbl">⏰ ${p.time}</div></div>
+        <button class="toggle-btn" onclick="toggle('${id}');event.stopPropagation()">الكابشن ▼</button>
+      </div>
+      <div class="caption-panel">
+        <div class="caption-box">
+          <div class="caption-txt" id="txt-${id}">${escH(p.caption)}</div>
+          <button class="copy-btn" onclick="copyIt('${id}',this)">📋 نسخ</button>
+        </div>
+        ${p.type==='ba'?'<div class="consent-alert">⚠️ <strong>قبل النشر:</strong> احصل على موافقة خطية من المريض على استخدام صورته في التسويق الرقمي. الموافقة الشفهية مش كافية قانوناً.</div>':''}
+        <div class="tiktok-tip">📱 <strong>TikTok:</strong> ${escH(p.tiktok)}<br><strong>فورمات الأساس:</strong> ${escH(p.fmtNote)}</div>
+      </div>
+    </div>`;
+  });
+  if(curMonth!=='') html+='</div>';
+  cal.innerHTML=html;
+}
+
+function toggle(id){
+  const c=document.getElementById(id);
+  const b=c.querySelector('.toggle-btn');
+  c.classList.toggle('open')?b.textContent='إخفاء ▲':b.textContent='الكابشن ▼';
+}
+function expandAll(){ document.querySelectorAll('.post-card').forEach(c=>{c.classList.add('open');const b=c.querySelector('.toggle-btn');if(b)b.textContent='إخفاء ▲';}); }
+function collapseAll(){ document.querySelectorAll('.post-card').forEach(c=>{c.classList.remove('open');const b=c.querySelector('.toggle-btn');if(b)b.textContent='الكابشن ▼';}); }
+function copyIt(id,btn){
+  const txt=document.getElementById('txt-'+id).innerText;
+  const done=()=>{btn.textContent='✅ تم';btn.classList.add('copied');setTimeout(()=>{btn.textContent='📋 نسخ';btn.classList.remove('copied');},2000);};
+  if(navigator.clipboard){navigator.clipboard.writeText(txt).then(done);}
+  else{const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);done();}
+}
+renderCalendar();
+
+function toggle(id){
+  const c=document.getElementById(id);
+  const b=c.querySelector('.toggle-btn');
+  c.classList.toggle('open')?b.textContent='إخفاء ▲':b.textContent='الكابشن ▼';
+}
+function expandAll(){document.querySelectorAll('.post-card').forEach(c=>{c.classList.add('open');const b=c.querySelector('.toggle-btn');if(b)b.textContent='إخفاء ▲'});}
+function collapseAll(){document.querySelectorAll('.post-card').forEach(c=>{c.classList.remove('open');const b=c.querySelector('.toggle-btn');if(b)b.textContent='الكابشن ▼'});}
+function copyIt(id,btn){
+  const txt=document.getElementById('txt-'+id).innerText;
+  const done=()=>{btn.textContent='✅ تم';btn.classList.add('copied');setTimeout(()=>{btn.textContent='📋 نسخ';btn.classList.remove('copied');},2000);};
+  if(navigator.clipboard){navigator.clipboard.writeText(txt).then(done);}
+  else{const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);done();}
+}
+function toggleSC(head){
+  const card=head.parentElement;
+  card.classList.toggle('open');
+  head.querySelector('.sc-arrow').textContent=card.classList.contains('open')?'▲':'▼';
+}
+
+// === PARTICLES ===
+function createParticles(){
+  const c=document.getElementById('heroParticles');
+  const syms=['✦','+','·','○','◦','✚','⬡','✧'];
+  for(let i=0;i<40;i++){
+    const el=document.createElement('span');
+    el.textContent=syms[Math.floor(Math.random()*syms.length)];
+    const size=6+Math.random()*16;
+    el.style.cssText=
+      'position:absolute;'+
+      'left:'+Math.random()*100+'%;'+
+      'top:'+Math.random()*100+'%;'+
+      'font-size:'+size+'px;'+
+      'opacity:'+(0.04+Math.random()*0.2)+';'+
+      'color:'+(Math.random()>0.6?'#D4A017':'#ffffff')+';'+
+      'animation:particleFloat '+(5+Math.random()*9)+'s ease-in-out infinite;'+
+      'animation-delay:-'+(Math.random()*10)+'s;'+
+      'pointer-events:none;user-select:none;';
+    c.appendChild(el);
+  }
+}
+
+// === COUNT UP ===
+function countUp(){
+  document.querySelectorAll('.stat-num[data-target]').forEach(el=>{
+    const target=parseInt(el.dataset.target);
+    const dur=1800;const start=Date.now();
+    const tick=()=>{
+      const p=Math.min((Date.now()-start)/dur,1);
+      const e=1-Math.pow(1-p,3);
+      el.textContent=Math.round(e*target);
+      if(p<1)requestAnimationFrame(tick);
+    };
+    setTimeout(()=>requestAnimationFrame(tick),300);
+  });
+}
+
+// === SCROLL ANIMATIONS ===
+function initScroll(){
+  const obs=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+  },{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.month-section,.post-card').forEach((el,i)=>{
+    el.style.transitionDelay=(i%8)*0.04+'s';
+    obs.observe(el);
+  });
+}
+
+// === INIT ===
+document.addEventListener('DOMContentLoaded',()=>{
+  createParticles();
+  countUp();
+  renderCalendar();
+  setTimeout(initScroll,100);
+});
+</script>
+</body>
+</html>
